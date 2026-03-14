@@ -244,13 +244,6 @@ You can also override the default styles in your own CSS to match your app or de
 
 If accessibility is a priority for your project, document your supported keyboard interactions and test with screen readers before production use.
 
-## Links
-
-- Website: https://your-website.com
-- Documentation: https://your-website.com/docs
-- Playground: https://your-website.com/playground
-- npm: https://www.npmjs.com/package/react-lite-daterange
-- GitHub: https://github.com/yourname/react-lite-daterange
 
 ## License
 
