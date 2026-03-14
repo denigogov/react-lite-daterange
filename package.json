@@ -1,0 +1,63 @@
+{
+  "name": "react-lite-daterange",
+  "version": "1.0.2",
+  "description": "Lightweight React date range picker with shortcuts, localization, min/max support, and zero runtime dependencies.",
+  "author": "Dejan Gogov",
+  "keywords": [
+    "react-date-picker",
+    "react date picker",
+    "react-date-range",
+    "react date range picker",
+    "date range picker",
+    "date picker",
+    "calendar",
+    "react calendar",
+    "typescript",
+    "react component",
+    "admin dashboard",
+    "filters",
+    "lightweight",
+    "zero dependencies",
+    "no runtime dependencies",
+    "shortcut date picker",
+    "date range input"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/denigogov/react-lite-daterange.git"
+  },
+  "bugs": {
+    "url": "https://github.com/denigogov/react-lite-daterange/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "license": "MIT"
+}
