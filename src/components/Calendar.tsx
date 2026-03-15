@@ -4,6 +4,7 @@ import type {
   Shortcut,
   CalendarSize,
   ShortcutPosition,
+  DateRangePickerLabels,
 } from "../types";
 import {
   addMonths,
@@ -16,6 +17,17 @@ import {
 } from "../utils/date";
 import { MonthView } from "./MonthView";
 import { Shortcuts } from "./Shortcuts";
+
+type CalendarLabels = Required<
+  Pick<
+    DateRangePickerLabels,
+    | "closeButton"
+    | "selectionEmpty"
+    | "selectionStart"
+    | "previousMonth"
+    | "nextMonth"
+  >
+>;
 
 type Props = {
   value: DateRange;
@@ -36,11 +48,16 @@ type Props = {
   size?: CalendarSize;
   shortcutPosition?: ShortcutPosition;
 
-  // to remove the button simple return emtpy string
+  // to remove the button simple return empty string
   closeBtnName?: string;
+  labels?: CalendarLabels;
 };
 
-function formatSelectedRange(value: DateRange, locale: string) {
+function formatSelectedRange(
+  value: DateRange,
+  locale: string,
+  labels: CalendarLabels,
+) {
   const fmt = new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
@@ -50,10 +67,12 @@ function formatSelectedRange(value: DateRange, locale: string) {
   if (value.start && value.end) {
     return `${fmt.format(value.start)} → ${fmt.format(value.end)}`;
   }
+
   if (value.start) {
-    return `Start: ${fmt.format(value.start)}`;
+    return `${labels.selectionStart} ${fmt.format(value.start)}`;
   }
-  return "Select a start and end date";
+
+  return labels.selectionEmpty;
 }
 
 function getMonthBaseWidth(size: CalendarSize) {
@@ -84,6 +103,13 @@ export function Calendar(p: Props) {
     shortcutPosition = "left",
     size = "medium",
     closeBtnName = "Close",
+    labels = {
+      closeButton: "Close",
+      selectionEmpty: "Select a start and end date",
+      selectionStart: "Start:",
+      previousMonth: "Previous month",
+      nextMonth: "Next month",
+    },
   } = p;
 
   const initialMonth = value.start
@@ -195,7 +221,7 @@ export function Calendar(p: Props) {
             type="button"
             className="rldrp-nav"
             onClick={() => setViewMonth((m) => addMonths(m, -1))}
-            aria-label="Previous month"
+            aria-label={labels.previousMonth}
           >
             ‹
           </button>
@@ -204,14 +230,14 @@ export function Calendar(p: Props) {
             type="button"
             className="rldrp-nav"
             onClick={() => setViewMonth((m) => addMonths(m, 1))}
-            aria-label="Next month"
+            aria-label={labels.nextMonth}
           >
             ›
           </button>
         </div>
 
         <div className="rldrp-selectionSummary">
-          {formatSelectedRange(value, locale)}
+          {formatSelectedRange(value, locale, labels)}
         </div>
       </div>
 
@@ -241,7 +267,7 @@ export function Calendar(p: Props) {
 
       <div className="rldrp-footer">
         <button type="button" className="rldrp-close" onClick={p.onClose}>
-          {closeBtnName}
+          {closeBtnName || labels.closeButton}
         </button>
       </div>
     </div>

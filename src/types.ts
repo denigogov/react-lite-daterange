@@ -48,6 +48,21 @@ export type CalendarSize = "small" | "medium" | "large" | "xlarge";
 /** Supported positions for rendering the shortcuts block. */
 export type ShortcutPosition = "top" | "bottom" | "left" | "right";
 
+export type DateRangePickerLabels = {
+  closeButton?: string;
+  selectionEmpty?: string;
+  selectionStart?: string;
+  previousMonth?: string;
+  nextMonth?: string;
+  inputAriaLabel?: string;
+  openCalendarAriaLabel?: string;
+  clearDateRangeAriaLabel?: string;
+  dialogAriaLabel?: string;
+  placeholder?: string;
+};
+
+export type ShortcutLabels = Partial<Record<string, string>>;
+
 /**
  * Public props for the date range picker component.
  */
@@ -115,6 +130,20 @@ export type DateRangePickerProps = {
   shortcuts?: Shortcut[];
 
   /**
+   * Override shortcut labels by shortcut id.
+   *
+   * Useful for translations or custom wording without rewriting
+   * the full shortcut objects.
+   *
+   * Example:
+   * {
+   *   today: "Heute",
+   *   last7Days: "Letzte 7 Tage"
+   * }
+   */
+  shortcutLabels?: ShortcutLabels;
+
+  /**
    * Restricts visible shortcuts to the provided shortcut ids.
    */
   enabledShortcutIds?: string[];
@@ -141,6 +170,8 @@ export type DateRangePickerProps = {
 
   /**
    * Placeholder text shown when no range is selected.
+   *
+   * If omitted, the placeholder from `labels.placeholder` is used.
    */
   placeholder?: string;
 
@@ -155,7 +186,7 @@ export type DateRangePickerProps = {
   clearable?: boolean;
 
   /**
-   * Custom label for the close button.
+   * Custom UI labels used throughout the picker.
    */
-  closeBtnName?: string;
+  labels?: DateRangePickerLabels;
 };

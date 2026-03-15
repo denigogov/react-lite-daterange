@@ -1,9 +1,28 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import type { DateRange, DateRangePickerProps, Shortcut } from "../types";
+import React, { useEffect, useMemo, useRef, useState, useId } from "react";
+import type {
+  DateRange,
+  DateRangePickerProps,
+  Shortcut,
+  DateRangePickerLabels,
+  ShortcutLabels,
+} from "../types";
 import { DEFAULT_SHORTCUTS } from "../shortcuts/defaultShortcuts";
 import { startOfDay, clampDate, orderRange } from "../utils/date";
 import { useOutsideClick } from "../hooks/useOutsideClick";
 import { Calendar } from "./Calendar";
+
+const DEFAULT_LABELS: Required<DateRangePickerLabels> = {
+  closeButton: "Close",
+  selectionEmpty: "Select a start and end date",
+  selectionStart: "Start:",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  inputAriaLabel: "Date range",
+  openCalendarAriaLabel: "Open calendar",
+  clearDateRangeAriaLabel: "Clear date range",
+  dialogAriaLabel: "Date range picker",
+  placeholder: "MM/DD/YYYY – MM/DD/YYYY",
+};
 
 function formatRange(
   range: DateRange,
@@ -21,13 +40,27 @@ function formatRange(
   return `${fmt.format(range.start!)} – ${fmt.format(range.end!)}`;
 }
 
+function applyShortcutLabels(
+  shortcuts: Shortcut[],
+  shortcutLabels?: ShortcutLabels,
+) {
+  if (!shortcutLabels) return shortcuts;
+
+  return shortcuts.map((shortcut) => ({
+    ...shortcut,
+    label: shortcutLabels[shortcut.id] ?? shortcut.label,
+  }));
+}
+
 function resolveShortcuts(
   custom: Shortcut[] | undefined,
+  shortcutLabels?: ShortcutLabels,
   enabledIds?: string[],
   disabledIds?: string[],
 ) {
-  // if parent passed shortcuts, use only those
   let list = custom && custom.length > 0 ? [...custom] : [...DEFAULT_SHORTCUTS];
+
+  list = applyShortcutLabels(list, shortcutLabels);
 
   if (enabledIds?.length) {
     const set = new Set(enabledIds);
@@ -153,6 +186,13 @@ function CalendarIcon() {
 }
 
 export function DateRangeInput(props: DateRangePickerProps) {
+  const inputId = useId();
+
+  const mergedLabels: Required<DateRangePickerLabels> = {
+    ...DEFAULT_LABELS,
+    ...(props.labels ?? {}),
+  };
+
   const {
     value,
     defaultValue,
@@ -164,12 +204,13 @@ export function DateRangeInput(props: DateRangePickerProps) {
     maxDate,
     isDateDisabled,
     shortcuts,
+    shortcutLabels,
     enabledShortcutIds,
     disabledShortcutIds,
     showShortcuts = true,
     shortcutPosition = "left",
     size = "medium",
-    placeholder = "MM/DD/YYYY – MM/DD/YYYY",
+    placeholder = mergedLabels.placeholder,
     formatOptions,
     clearable = true,
   } = props;
@@ -192,8 +233,19 @@ export function DateRangeInput(props: DateRangePickerProps) {
 
   const shortcutList = useMemo(() => {
     if (!showShortcuts) return [];
-    return resolveShortcuts(shortcuts, enabledShortcutIds, disabledShortcutIds);
-  }, [shortcuts, enabledShortcutIds, disabledShortcutIds, showShortcuts]);
+    return resolveShortcuts(
+      shortcuts,
+      shortcutLabels,
+      enabledShortcutIds,
+      disabledShortcutIds,
+    );
+  }, [
+    shortcuts,
+    shortcutLabels,
+    enabledShortcutIds,
+    disabledShortcutIds,
+    showShortcuts,
+  ]);
 
   useEffect(() => {
     setInputValue(formatRange(range, locale, formatOptions));
@@ -319,6 +371,7 @@ export function DateRangeInput(props: DateRangePickerProps) {
       <div className={`rldrp-singleInputWrap ${open ? "is-open" : ""}`}>
         <input
           ref={inputRef}
+          id={inputId}
           type="text"
           inputMode="numeric"
           className="rldrp-singleInput"
@@ -328,8 +381,7 @@ export function DateRangeInput(props: DateRangePickerProps) {
           onBlur={commitTypedValue}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          aria-label="Date range"
-          id="react-lite-daterange"
+          aria-label={mergedLabels.inputAriaLabel}
         />
 
         <button
@@ -338,7 +390,7 @@ export function DateRangeInput(props: DateRangePickerProps) {
           onClick={() => setOpen((o) => !o)}
           aria-haspopup="dialog"
           aria-expanded={open}
-          aria-label="Open calendar"
+          aria-label={mergedLabels.openCalendarAriaLabel}
         >
           <CalendarIcon />
         </button>
@@ -352,7 +404,7 @@ export function DateRangeInput(props: DateRangePickerProps) {
               setRange(cleared);
               setInputValue("");
             }}
-            aria-label="Clear date range"
+            aria-label={mergedLabels.clearDateRangeAriaLabel}
           >
             ×
           </button>
@@ -364,7 +416,7 @@ export function DateRangeInput(props: DateRangePickerProps) {
           className="rldrp-popover"
           ref={popupRef}
           role="dialog"
-          aria-label="Date range picker"
+          aria-label={mergedLabels.dialogAriaLabel}
           data-size={size}
           data-months={numberOfMonths}
           style={popoverStyle}
@@ -385,6 +437,13 @@ export function DateRangeInput(props: DateRangePickerProps) {
             shortcuts={shortcutList}
             shortcutPosition={shortcutPosition}
             size={size}
+            labels={{
+              closeButton: mergedLabels.closeButton,
+              selectionEmpty: mergedLabels.selectionEmpty,
+              selectionStart: mergedLabels.selectionStart,
+              previousMonth: mergedLabels.previousMonth,
+              nextMonth: mergedLabels.nextMonth,
+            }}
             onShortcut={applyShortcut}
             onClose={() => setOpen(false)}
           />
