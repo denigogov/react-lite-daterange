@@ -9,6 +9,7 @@ A lightweight React date range picker for dashboards, forms, and admin panels.
 - Zero runtime dependencies
 - Controlled and uncontrolled usage
 - Built-in shortcuts
+- Custom shortcut labels
 - Min/max date support
 - Custom disabled dates
 - Locale-aware display formatting
@@ -41,6 +42,7 @@ It works well for:
 - 1 to 4 month calendar views
 - Built-in shortcuts
 - Custom shortcuts
+- Custom shortcut labels
 - Enable or disable shortcut groups
 - Controlled and uncontrolled usage
 - Min/max date support
@@ -49,7 +51,7 @@ It works well for:
 - Custom week start
 - Clearable input
 - TypeScript types included
-- Bundled styles
+- Easy to style
 - Zero runtime dependencies
 
 ## Common use cases
@@ -102,7 +104,7 @@ export default function App() {
     <DateRangeInput
       value={range}
       onChange={setRange}
-      locale="en-US"
+      locale="de-DE"
       weekStartsOn={1}
       numberOfMonths={2}
       placeholder="Select date range"
@@ -165,7 +167,59 @@ export default function ShortcutsExample() {
       numberOfMonths={2}
       showShortcuts
       shortcutPosition="left"
-      enabledShortcutIds={["today", "last7Days", "last30Days", "thisMonth"]}
+      enabledShortcutIds={["today", "last7", "last30", "thisMonth"]}
+    />
+  );
+}
+```
+
+## Rename default shortcut labels
+
+Use `shortcutLabels` to translate or rename built-in shortcut labels without rewriting the shortcut logic.
+
+```tsx
+import { DateRangeInput } from "react-lite-daterange";
+
+export default function ShortcutLabelsExample() {
+  return (
+    <DateRangeInput
+      shortcutLabels={{
+        today: "Heute",
+        yesterday: "Gestern",
+        last7: "Letzte 7 Tage",
+        last30: "Letzte 30 Tage",
+        thisMonth: "Dieser Monat",
+        lastMonth: "Letzter Monat",
+        ytd: "Jahr bis heute",
+      }}
+    />
+  );
+}
+```
+
+## Custom UI labels
+
+Use `labels` to customize built-in UI text such as the close button, placeholder, aria labels, and calendar navigation labels.
+
+```tsx
+import { DateRangeInput } from "react-lite-daterange";
+
+export default function LabelsExample() {
+  return (
+    <DateRangeInput
+      locale="de-DE"
+      labels={{
+        closeButton: "Schließen",
+        selectionEmpty: "Start- und Enddatum auswählen",
+        selectionStart: "Start:",
+        previousMonth: "Vorheriger Monat",
+        nextMonth: "Nächster Monat",
+        inputAriaLabel: "Datumsbereich",
+        openCalendarAriaLabel: "Kalender öffnen",
+        clearDateRangeAriaLabel: "Datumsbereich löschen",
+        dialogAriaLabel: "Datumsbereichsauswahl",
+        placeholder: "TT/MM/JJJJ – TT/MM/JJJJ",
+      }}
     />
   );
 }
@@ -207,26 +261,42 @@ export default function MinMaxExample() {
 
 ## Props
 
-| Prop                  | Type                              | Description                                |
-| --------------------- | --------------------------------- | ------------------------------------------ |
-| `value`               | `DateRange`                       | Controlled value                           |
-| `defaultValue`        | `DateRange`                       | Initial uncontrolled value                 |
-| `onChange`            | `(range: DateRange) => void`      | Called when the selected range changes     |
-| `locale`              | `string`                          | Locale used for display formatting         |
-| `weekStartsOn`        | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | First day of the week                      |
-| `numberOfMonths`      | `1 \| 2 \| 3 \| 4`                | Number of visible calendar months          |
-| `minDate`             | `Date`                            | Minimum selectable date                    |
-| `maxDate`             | `Date`                            | Maximum selectable date                    |
-| `isDateDisabled`      | `(date: Date) => boolean`         | Disable specific dates                     |
-| `shortcuts`           | `DateRangeShortcut[]`             | Custom shortcuts                           |
-| `enabledShortcutIds`  | `string[]`                        | Restrict visible shortcuts to selected ids |
-| `disabledShortcutIds` | `string[]`                        | Hide specific shortcut ids                 |
-| `showShortcuts`       | `boolean`                         | Show or hide shortcuts panel               |
-| `shortcutPosition`    | `"left" \| "bottom"`              | Shortcuts layout position                  |
-| `size`                | `"sm" \| "md" \| "lg"`            | Input size                                 |
-| `placeholder`         | `string`                          | Custom placeholder text                    |
-| `formatOptions`       | `Intl.DateTimeFormatOptions`      | Formatting options for displayed dates     |
-| `clearable`           | `boolean`                         | Show clear action                          |
+| Prop                  | Type                                         | Description                                |
+| --------------------- | -------------------------------------------- | ------------------------------------------ |
+| `value`               | `DateRange`                                  | Controlled value                           |
+| `defaultValue`        | `DateRange`                                  | Initial uncontrolled value                 |
+| `onChange`            | `(range: DateRange) => void`                 | Called when the selected range changes     |
+| `locale`              | `string`                                     | Locale used for display formatting         |
+| `weekStartsOn`        | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`            | First day of the week                      |
+| `numberOfMonths`      | `1 \| 2 \| 3 \| 4`                           | Number of visible calendar months          |
+| `minDate`             | `Date`                                       | Minimum selectable date                    |
+| `maxDate`             | `Date`                                       | Maximum selectable date                    |
+| `isDateDisabled`      | `(date: Date) => boolean`                    | Disable specific dates                     |
+| `shortcuts`           | `Shortcut[]`                                 | Custom shortcuts                           |
+| `shortcutLabels`      | `Partial<Record<string, string>>`            | Rename shortcut labels by shortcut id      |
+| `enabledShortcutIds`  | `string[]`                                   | Restrict visible shortcuts to selected ids |
+| `disabledShortcutIds` | `string[]`                                   | Hide specific shortcut ids                 |
+| `showShortcuts`       | `boolean`                                    | Show or hide shortcuts panel               |
+| `shortcutPosition`    | `"top" \| "bottom" \| "left" \| "right"`     | Shortcuts layout position                  |
+| `size`                | `"small" \| "medium" \| "large" \| "xlarge"` | Input size                                 |
+| `placeholder`         | `string`                                     | Custom placeholder text                    |
+| `formatOptions`       | `Intl.DateTimeFormatOptions`                 | Formatting options for displayed dates     |
+| `clearable`           | `boolean`                                    | Show clear action                          |
+| `labels`              | `DateRangePickerLabels`                      | Custom built-in UI labels                  |
+
+## Default shortcut ids
+
+The built-in shortcut ids are:
+
+- `today`
+- `yesterday`
+- `last7`
+- `last30`
+- `thisMonth`
+- `lastMonth`
+- `ytd`
+
+Use these ids with `enabledShortcutIds`, `disabledShortcutIds`, or `shortcutLabels`.
 
 ## Typed input format
 
@@ -236,6 +306,8 @@ Displayed dates are formatted using the provided locale and `Intl.DateTimeFormat
 
 ## Styling
 
+`react-lite-daterange` includes default styles out of the box.
+
 You can also override the default styles in your own CSS to match your app or design system.
 
 ## Accessibility
@@ -243,14 +315,6 @@ You can also override the default styles in your own CSS to match your app or de
 `react-lite-daterange` is designed to be simple and easy to integrate into desktop-first business apps, dashboards, and internal tools.
 
 If accessibility is a priority for your project, document your supported keyboard interactions and test with screen readers before production use.
-
-## Links
-
-- Website: https://your-website.com
-- Documentation: https://your-website.com/docs
-- Playground: https://your-website.com/playground
-- npm: https://www.npmjs.com/package/react-lite-daterange
-- GitHub: https://github.com/yourname/react-lite-daterange
 
 ## License
 
