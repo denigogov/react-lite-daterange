@@ -2,9 +2,7 @@
 
 A lightweight React date range picker for dashboards, forms, and admin panels.
 
-[![npm version](https://img.shields.io/npm/v/react-lite-daterange.svg)](https://www.npmjs.com/package/react-lite-daterange)
-[![npm downloads](https://img.shields.io/npm/dm/react-lite-daterange.svg)](https://www.npmjs.com/package/react-lite-daterange)
-[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+**Documentation:** https://react-lite-daterange.onrender.com/
 
 - Zero runtime dependencies
 - Controlled and uncontrolled usage
@@ -15,6 +13,10 @@ A lightweight React date range picker for dashboards, forms, and admin panels.
 - Locale-aware display formatting
 - TypeScript support
 - Easy to style
+
+**[Documentation](https://react-lite-daterange.onrender.com/)** ·
+**[npm](https://www.npmjs.com/package/react-lite-daterange)** ·
+**[GitHub](https://github.com/denigogov/react-lite-daterange)**
 
 ## Why choose react-lite-daterange?
 
